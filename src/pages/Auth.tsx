@@ -408,7 +408,19 @@ export default function AuthPage({ mode }: { mode: AuthMode }) {
             <Link to={routes.home} className="inline-flex min-h-9 items-center text-sm font-semibold text-ink-2 hover:text-ink">
               {a.guest}
             </Link>
-            {isUp && <p className="mt-3 text-xs leading-relaxed text-ink-3">{a.terms}</p>}
+            {isUp && (
+              <p className="mt-3 text-xs leading-relaxed text-ink-3" data-terms-note="">
+                {a.terms.split(/(\{terms\}|\{privacy\})/).map((part, i) =>
+                  part === '{terms}' || part === '{privacy}' ? (
+                    <Link key={i} to={part === '{terms}' ? routes.terms : routes.privacy} className="font-semibold text-ink-2 underline underline-offset-2 hover:text-ink">
+                      {part === '{terms}' ? a.termsLink : a.privacyLink}
+                    </Link>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+            )}
           </div>
         </div>
       </section>

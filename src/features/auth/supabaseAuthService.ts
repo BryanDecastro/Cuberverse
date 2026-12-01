@@ -126,4 +126,16 @@ export const supabaseAuthService: AuthService = {
     // A session that already expired on the server still counts as signed out locally.
     if (error && !/session/i.test(error.message)) fail(error)
   },
+
+  async deleteAccount() {
+    // Server-side function: deletes only auth.uid(); times, sessions and progress cascade with it.
+    const { error } = await client().rpc('delete_my_account')
+    if (error) {
+      if (/not signed in|jwt|session/i.test(error.message)) throw new AuthFailure('no_session', error.message)
+      if (/fetch/i.test(error.message)) throw new AuthFailure('network', error.message)
+      throw new AuthFailure('unknown', error.message)
+    }
+    // The account is gone; only the copy of the session in this browser is left to clear.
+    await client().auth.signOut({ scope: 'local' }).catch(() => {})
+  },
 }

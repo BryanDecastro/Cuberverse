@@ -4,6 +4,7 @@ import { timerPt } from './timer.pt'
 import { historyPt } from './history.pt'
 import { wcaPt } from './wca.pt'
 import { profilePt } from './profile.pt'
+import { legalPt } from './legal.pt'
 
 /** Português (Brasil). Must mirror the shape of en.ts. */
 export const pt: Dictionary = {
@@ -127,7 +128,9 @@ export const pt: Dictionary = {
       wca: 'WCA e Lendas',
       signIn: 'Entrar',
     },
-    prototype: 'Versão protótipo. Login e perfil usam dados de demonstração salvos apenas neste navegador.',
+    prototype: 'Projeto gratuito e independente, em constante evolução. Seus tempos e aulas ficam neste navegador ou, quando você entra, na sua conta.',
+    terms: 'Termos de Uso',
+    privacy: 'Privacidade',
     trademark:
       'Rubik’s Cube é marca registrada da Spin Master Ltd. O CubeVerse é um projeto independente, sem vínculo com a Rubik’s ou a World Cube Association.',
     rights: '© 2026 CubeVerse',
@@ -197,13 +200,16 @@ export const pt: Dictionary = {
     toSignUpLink: 'Criar uma conta',
     toSignIn: 'Já tem uma conta?',
     toSignInLink: 'Entrar',
-    terms: 'Ao continuar, você concorda com os Termos e a Política de Privacidade (disponíveis no lançamento completo).',
+    terms: 'Ao criar a conta, você concorda com os {terms} e a {privacy}.',
+    termsLink: 'Termos de Uso',
+    privacyLink: 'Política de Privacidade',
   },
   learn: learnPt,
   timer: timerPt,
   history: historyPt,
   wca: wcaPt,
   profile: profilePt,
+  legal: legalPt,
   notFound: {
     title: 'Essa face não existe no cubo.',
     text: 'A página que você procura não existe.',

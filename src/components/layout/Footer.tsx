@@ -55,9 +55,19 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-[90ch] text-xs leading-relaxed text-ink-3">
-            {f.rights}. {f.trademark}
-          </p>
+          <div className="max-w-[90ch]">
+            <p className="text-xs leading-relaxed text-ink-3">
+              {f.rights}. {f.trademark}
+            </p>
+            <p className="mt-2 flex gap-4 text-xs">
+              <Link to={routes.terms} className="inline-flex min-h-8 items-center text-ink-2 transition-colors hover:text-ink">
+                {f.terms}
+              </Link>
+              <Link to={routes.privacy} className="inline-flex min-h-8 items-center text-ink-2 transition-colors hover:text-ink">
+                {f.privacy}
+              </Link>
+            </p>
+          </div>
           <LanguageSwitch className="self-start sm:self-auto" />
         </div>
       </div>

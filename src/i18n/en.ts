@@ -7,6 +7,7 @@ import { timerEn } from './timer.en'
 import { historyEn } from './history.en'
 import { wcaEn } from './wca.en'
 import { profileEn } from './profile.en'
+import { legalEn } from './legal.en'
 
 export const en = {
   meta: {
@@ -129,7 +130,9 @@ export const en = {
       wca: 'WCA & Legends',
       signIn: 'Sign In',
     },
-    prototype: 'Prototype build. Sign-in and profile use demo data stored only in this browser.',
+    prototype: 'A free, independent project that keeps growing. Your times and lessons stay in this browser, or in your account when you sign in.',
+    terms: 'Terms of Use',
+    privacy: 'Privacy',
     trademark:
       'Rubik’s Cube is a registered trademark of Spin Master Ltd. CubeVerse is an independent project, not affiliated with Rubik’s or the World Cube Association.',
     rights: '© 2026 CubeVerse',
@@ -199,13 +202,16 @@ export const en = {
     toSignUpLink: 'Create an account',
     toSignIn: 'Already have an account?',
     toSignInLink: 'Sign in',
-    terms: 'By continuing you agree to the Terms and Privacy Policy (coming with the full launch).',
+    terms: 'By creating an account you agree to the {terms} and the {privacy}.',
+    termsLink: 'Terms of Use',
+    privacyLink: 'Privacy Policy',
   },
   learn: learnEn,
   timer: timerEn,
   history: historyEn,
   wca: wcaEn,
   profile: profileEn,
+  legal: legalEn,
   notFound: {
     title: 'This face is not on the cube.',
     text: 'The page you are looking for does not exist.',

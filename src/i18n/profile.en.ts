@@ -59,4 +59,18 @@ export const profileEn = {
     when: 'When',
     all: 'See all in the Timer',
   },
+  deleteAccount: {
+    title: 'Delete account',
+    text: 'Permanently deletes your account, your timer history and your lesson progress from our servers. This cannot be undone.',
+    button: 'Delete my account',
+    confirmTitle: 'Delete your account for good?',
+    confirmText: 'Your {n} saved solves and your course progress will be erased. You can create a new account later, but nothing can be recovered.',
+    confirmTextOne: 'Your saved solve and your course progress will be erased. You can create a new account later, but nothing can be recovered.',
+    confirmTextNone: 'Your course progress and account will be erased. You can create a new account later, but nothing can be recovered.',
+    confirm: 'Yes, delete everything',
+    cancel: 'Cancel',
+    deleting: 'Deleting…',
+    error: 'Your account could not be deleted. Check your connection and try again.',
+    privacy: 'How we handle your data',
+  },
 }

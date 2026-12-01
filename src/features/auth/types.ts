@@ -58,4 +58,6 @@ export interface AuthService {
   /** Set a new password for the signed-in user (after opening a reset link). */
   updatePassword(password: string): Promise<User>
   signOut(): Promise<void>
+  /** Delete the signed-in account and all its synced data on the server, then end the session here. */
+  deleteAccount(): Promise<void>
 }

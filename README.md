@@ -231,6 +231,15 @@ The Timer's scramble visualizer draws 2x2 and 4x4 too (wide moves like Rw/Uw/Fw 
 exactly on 200 random scrambles. 2x2 and 4x4 get a real 3D cube too (`features/cube/NxNScene.tsx`,
 same look as the 3x3, drag to look around) plus the net; an SVG drawing is the fallback without WebGL.
 
+## Launch basics: legal pages, account deletion, share image, icons
+
+- **Terms of Use** (`/terms`) and **Privacy Policy** (`/privacy`), English and Portuguese, in `src/i18n/legal.*.ts`. They describe what the site really does (Supabase, Vercel, Google Fonts, no ads or analytics). They are a draft: have them reviewed. Set `legalContactEmail` in `src/config/site.ts` to show a contact address.
+- Linked from the footer and the sign-up form.
+- **Delete account** on the profile (two steps). It calls `public.delete_my_account()` (migration `20261130000000_delete_my_account.sql`), a `security definer` function that deletes only `auth.uid()`; times, sessions and progress go with it through `on delete cascade`. Not callable without a session. No admin key in the browser.
+- Supabase **minimum password length is 8**, the same rule as the form.
+- **Share image** `public/og-image.jpg` (1200x630, the real home hero) with Open Graph and Twitter tags in `index.html`.
+- **Icons**: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png` (from `favicon.svg`), listed in `manifest.webmanifest`.
+
 ## Structure
 
 ```

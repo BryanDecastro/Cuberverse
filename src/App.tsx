@@ -12,6 +12,7 @@ const LearnPage = lazy(() => import('@/pages/Learn'))
 const TimerPage = lazy(() => import('@/pages/Timer'))
 const HistoryPage = lazy(() => import('@/pages/History'))
 const WcaPage = lazy(() => import('@/pages/Wca'))
+const LegalPage = lazy(() => import('@/pages/Legal'))
 
 /** Per-route document titles. */
 function TitleSync() {
@@ -30,6 +31,8 @@ function TitleSync() {
       [routes.forgot]: `${t.auth.forgotTitle} | CubeVerse`,
       [routes.resetPassword]: `${t.auth.resetTitle} | CubeVerse`,
       [routes.authCallback]: `${t.auth.callbackTitle} | CubeVerse`,
+      [routes.terms]: `${t.legal.terms.title} | CubeVerse`,
+      [routes.privacy]: `${t.legal.privacy.title} | CubeVerse`,
     }
     document.title = map[pathname] ?? (pathname.startsWith(routes.learn + '/') ? map[routes.learn] : 'CubeVerse')
   }, [pathname, t])
@@ -48,6 +51,8 @@ function AppRoutes() {
           <Route path={routes.history} element={<HistoryPage />} />
           <Route path={routes.wca} element={<WcaPage />} />
           <Route path={routes.profile} element={<ProfilePage />} />
+          <Route path={routes.terms} element={<LegalPage key="terms" doc="terms" />} />
+          <Route path={routes.privacy} element={<LegalPage key="privacy" doc="privacy" />} />
           {/* The Community section was removed; old links go home. */}
           <Route path="/community" element={<Navigate to={routes.home} replace />} />
           <Route path="*" element={<NotFound />} />

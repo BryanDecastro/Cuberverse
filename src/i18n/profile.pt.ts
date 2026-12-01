@@ -62,4 +62,18 @@ export const profilePt: Widen<typeof profileEn> = {
     when: 'Quando',
     all: 'Ver tudo no Timer',
   },
+  deleteAccount: {
+    title: 'Excluir conta',
+    text: 'Apaga para sempre sua conta, seu histórico de tempos e seu progresso nas aulas dos nossos servidores. Não dá para desfazer.',
+    button: 'Excluir minha conta',
+    confirmTitle: 'Excluir sua conta de vez?',
+    confirmText: 'Suas {n} resoluções salvas e seu progresso no curso serão apagados. Você pode criar outra conta depois, mas nada poderá ser recuperado.',
+    confirmTextOne: 'Sua resolução salva e seu progresso no curso serão apagados. Você pode criar outra conta depois, mas nada poderá ser recuperado.',
+    confirmTextNone: 'Sua conta e seu progresso no curso serão apagados. Você pode criar outra conta depois, mas nada poderá ser recuperado.',
+    confirm: 'Sim, apagar tudo',
+    cancel: 'Cancelar',
+    deleting: 'Excluindo…',
+    error: 'Não foi possível excluir sua conta. Verifique sua conexão e tente de novo.',
+    privacy: 'Como tratamos seus dados',
+  },
 }

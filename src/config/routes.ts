@@ -13,4 +13,6 @@ export const routes = {
   resetPassword: '/reset-password',
   /** Where sign-up confirmation emails land. */
   authCallback: '/auth/callback',
+  terms: '/terms',
+  privacy: '/privacy',
 } as const

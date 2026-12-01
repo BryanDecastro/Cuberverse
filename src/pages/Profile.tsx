@@ -1,7 +1,7 @@
-import { useMemo } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, BarChart3, Check, Circle, CircleDot, GraduationCap, LogIn, Minus, Timer, TrendingDown, TrendingUp, UserPlus } from 'lucide-react'
-import { ButtonLink } from '@/components/ui/Button'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, BarChart3, Check, Circle, CircleDot, GraduationCap, LogIn, Minus, Timer, TrendingDown, TrendingUp, Trash2, TriangleAlert, UserPlus } from 'lucide-react'
+import { Button, ButtonLink } from '@/components/ui/Button'
 import { Kicker } from '@/components/ui/Kicker'
 import { StickerStrip } from '@/components/ui/StickerStrip'
 import { Avatar } from '@/components/layout/UserMenu'
@@ -263,8 +263,83 @@ export default function ProfilePage() {
           </section>
 
           <AchievementsCard statuses={statuses} />
+
+          <DeleteAccountCard solves={store.allSolves().length} />
         </div>
       </div>
     </div>
+  )
+}
+
+/** LGPD: the user deletes their own account and everything synced with it. Two steps, so it is never an accident. */
+function DeleteAccountCard({ solves }: { solves: number }) {
+  const { t } = useI18n()
+  const d = t.profile.deleteAccount
+  const { deleteAccount } = useAuth()
+  const navigate = useNavigate()
+  const [step, setStep] = useState<'idle' | 'confirm' | 'deleting'>('idle')
+  const [failed, setFailed] = useState(false)
+
+  const run = async () => {
+    setStep('deleting')
+    setFailed(false)
+    try {
+      await deleteAccount()
+      navigate(routes.home, { replace: true })
+    } catch {
+      setFailed(true)
+      setStep('confirm')
+    }
+  }
+
+  return (
+    <section aria-labelledby="delete-title" className="glass rounded-3xl border border-st-red/20 p-5 sm:p-6" data-delete-account={step}>
+      <h2 id="delete-title" className="flex items-center gap-2 font-display text-lg font-semibold">
+        <Trash2 size={18} className="text-st-red" aria-hidden="true" />
+        {d.title}
+      </h2>
+      {step === 'idle' ? (
+        <>
+          <p className="mt-2 text-sm leading-relaxed text-ink-2">{d.text}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Button variant="secondary" onClick={() => setStep('confirm')} data-delete-open="">
+              {d.button}
+            </Button>
+            <Link to={routes.privacy} className="inline-flex min-h-9 items-center text-sm text-ink-3 underline underline-offset-2 hover:text-ink">
+              {d.privacy}
+            </Link>
+          </div>
+        </>
+      ) : (
+        <div className="mt-3 rounded-2xl border border-st-red/30 bg-st-red/[0.07] p-4" role="alertdialog" aria-labelledby="delete-confirm-title" aria-describedby="delete-confirm-text">
+          <p id="delete-confirm-title" className="flex items-center gap-2 font-display font-semibold text-ink">
+            <TriangleAlert size={18} className="shrink-0 text-st-red" aria-hidden="true" />
+            {d.confirmTitle}
+          </p>
+          <p id="delete-confirm-text" className="mt-2 text-sm leading-relaxed text-ink-2">
+            {solves === 0 ? d.confirmTextNone : solves === 1 ? d.confirmTextOne : fmt(d.confirmText, { n: solves })}
+          </p>
+          {failed && (
+            <p className="mt-2 text-sm text-st-red" role="alert" data-delete-error="">
+              {d.error}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={run}
+              disabled={step === 'deleting'}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-st-red px-5 font-display text-[0.95rem] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+              data-delete-confirm=""
+            >
+              {step === 'deleting' ? d.deleting : d.confirm}
+            </button>
+            <Button variant="ghost" onClick={() => setStep('idle')} disabled={step === 'deleting'} autoFocus>
+              {d.cancel}
+            </Button>
+          </div>
+        </div>
+      )}
+    </section>
   )
 }

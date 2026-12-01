@@ -19,6 +19,8 @@ type AuthValue = {
   requestPasswordReset: (email: string) => Promise<void>
   updatePassword: (password: string) => Promise<User>
   signOut: () => Promise<void>
+  /** Permanently delete the account and its synced data (LGPD), and forget its copy on this device. */
+  deleteAccount: () => Promise<void>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
@@ -85,6 +87,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       signOut: async () => {
         await service.signOut()
+        setUser(null)
+      },
+      deleteAccount: async () => {
+        const id = user?.id
+        await service.deleteAccount()
+        if (id) for (const k of [`timer:${id}`, `learn-progress:${id}`, `outbox:${id}`]) storage.remove(k)
         setUser(null)
       },
     }),
